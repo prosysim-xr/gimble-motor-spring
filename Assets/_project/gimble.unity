@@ -224,7 +224,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 36579662}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0.001, y: 0, z: 0.002}
   m_LocalScale: {x: 0.2, y: 0.2, z: 0.2}
   m_ConstrainProportionsScale: 0
@@ -244,6 +244,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: AxisMotor
       objectReference: {fileID: 0}
+    - target: {fileID: 1391842067245034193, guid: bb329e3c85917c742b8b6750baa6eae5, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5357554419397774838, guid: bb329e3c85917c742b8b6750baa6eae5, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.003
@@ -258,7 +262,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5357554419397774838, guid: bb329e3c85917c742b8b6750baa6eae5, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 1
+      value: 0.9238795
       objectReference: {fileID: 0}
     - target: {fileID: 5357554419397774838, guid: bb329e3c85917c742b8b6750baa6eae5, type: 3}
       propertyPath: m_LocalRotation.x
@@ -270,7 +274,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5357554419397774838, guid: bb329e3c85917c742b8b6750baa6eae5, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0
+      value: -0.38268346
       objectReference: {fileID: 0}
     - target: {fileID: 5357554419397774838, guid: bb329e3c85917c742b8b6750baa6eae5, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -287,13 +291,40 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1391842067245034193, guid: bb329e3c85917c742b8b6750baa6eae5, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 146629779}
   m_SourcePrefab: {fileID: 100100000, guid: bb329e3c85917c742b8b6750baa6eae5, type: 3}
 --- !u!4 &146629777 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5357554419397774838, guid: bb329e3c85917c742b8b6750baa6eae5, type: 3}
   m_PrefabInstance: {fileID: 146629776}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &146629778 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1391842067245034193, guid: bb329e3c85917c742b8b6750baa6eae5, type: 3}
+  m_PrefabInstance: {fileID: 146629776}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &146629779
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 146629778}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cc71e2bc0aee2c041947c09ae0275290, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  axisMotor: {fileID: 146629777}
+  spherePivot: {fileID: 0}
+  pilot: {fileID: 0}
+  pilotChannel: 0
+  dir: {x: 0, y: 0, z: 1}
+  slider: -1
+  maxAngle: 45
 --- !u!1 &354144855
 GameObject:
   m_ObjectHideFlags: 0
@@ -879,6 +910,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1287155109}
   - component: {fileID: 1287155110}
+  - component: {fileID: 1287155111}
   m_Layer: 0
   m_Name: GimbleBase
   m_TagString: Untagged
@@ -894,7 +926,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1287155105}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: 0.0117807, y: 0, z: 0, w: 0.9999306}
   m_LocalPosition: {x: 0, y: 0, z: 3.1174998}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -926,6 +958,27 @@ MonoBehaviour:
   outerSize_m: 1
   holeSize_m: 0.48
   wallHeight_m: 0.41
+--- !u!114 &1287155111
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1287155105}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 07bfa3538dd25bf4b99ddedb140fc750, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MotorController
+  spherePivot: {fileID: 36579666}
+  slider1: 0
+  slider2: 0
+  dir1: {x: 1, y: 0, z: 0}
+  dir2: {x: 0, y: 0, z: 1}
+  maxAngle: 45
+  usePilot: 0
+  useResetToZero: 1
+  returnToZeroSpeed: 5
 --- !u!1 &1424446759
 GameObject:
   m_ObjectHideFlags: 0
@@ -1338,7 +1391,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5357554419397774838, guid: bb329e3c85917c742b8b6750baa6eae5, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 1
+      value: 0.9238795
       objectReference: {fileID: 0}
     - target: {fileID: 5357554419397774838, guid: bb329e3c85917c742b8b6750baa6eae5, type: 3}
       propertyPath: m_LocalRotation.x
@@ -1350,7 +1403,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5357554419397774838, guid: bb329e3c85917c742b8b6750baa6eae5, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0
+      value: 0.38268346
       objectReference: {fileID: 0}
     - target: {fileID: 5357554419397774838, guid: bb329e3c85917c742b8b6750baa6eae5, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -1371,13 +1424,40 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1391842067245034193, guid: bb329e3c85917c742b8b6750baa6eae5, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2089863530}
   m_SourcePrefab: {fileID: 100100000, guid: bb329e3c85917c742b8b6750baa6eae5, type: 3}
 --- !u!4 &2089863528 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5357554419397774838, guid: bb329e3c85917c742b8b6750baa6eae5, type: 3}
   m_PrefabInstance: {fileID: 2089863527}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &2089863529 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1391842067245034193, guid: bb329e3c85917c742b8b6750baa6eae5, type: 3}
+  m_PrefabInstance: {fileID: 2089863527}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2089863530
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2089863529}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cc71e2bc0aee2c041947c09ae0275290, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  axisMotor: {fileID: 2089863528}
+  spherePivot: {fileID: 0}
+  pilot: {fileID: 0}
+  pilotChannel: 0
+  dir: {x: 1, y: 0, z: 0}
+  slider: 1
+  maxAngle: 45
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
