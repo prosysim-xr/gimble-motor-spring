@@ -19,19 +19,37 @@ public class Pilot : MonoBehaviour
 
     [Header("Pilot")]
     public bool usePilot = true;
-    public bool useResetToZero = true;
+    public bool usePilotResetter = false;
     public float returnToZeroSpeed = 5f;
 
     float currentSlider1;
     float currentSlider2;
+    bool lastUsePilot = true;
+    bool lastUsePilotResetter = false;
 
-    public float CurrentSlider1 => currentSlider1;
-    public float CurrentSlider2 => currentSlider2;
     void Start()
     {
         currentSlider1 = slider1;
         currentSlider2 = slider2;
     }
+
+    void OnValidate()
+    {
+        BindUsePilotAndUsePilotRestter(ref usePilot, lastUsePilot, ref usePilotResetter);
+        BindUsePilotAndUsePilotRestter(ref usePilotResetter, lastUsePilotResetter, ref usePilot);
+
+        lastUsePilot = usePilot;
+        lastUsePilotResetter = usePilotResetter;
+    }
+
+    // Keeps usePilot/usePilotResetter as exact opposites: if `field` actually
+    // changed since the last validate (oldVal), forces `other` to match.
+    void BindUsePilotAndUsePilotRestter(ref bool field, bool oldVal, ref bool other)
+    {
+        if (field == oldVal) return;
+        other = !field;
+    }
+
     void Update()
     {
         if (usePilot)
@@ -44,13 +62,12 @@ public class Pilot : MonoBehaviour
         {
             currentSlider1 = UpdateCurrentSlider(currentSlider1, 0f);
             currentSlider2 = UpdateCurrentSlider(currentSlider2, 0f);
-            
-            if (useResetToZero)
+
+            if (usePilotResetter)
             {
                 RotateSpherePivot(currentSlider1, currentSlider2);
             }
         }
-        
     }
 
     float UpdateCurrentSlider(float initial, float final)
