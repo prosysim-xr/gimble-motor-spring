@@ -1012,7 +1012,7 @@ MonoBehaviour:
   stickKnob: {fileID: 2082313703}
   stickTip: {fileID: 559982058}
   slider1: 0
-  slider2: 0
+  slider2: -0
   inputCamera: {fileID: 1787553535}
   stickReach: 0.5
   dir1: {x: 1, y: 0, z: 0}

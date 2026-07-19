@@ -5,7 +5,6 @@ using UnityEngine.InputSystem;
 //  - PilotDriven:      sliders drive the sphere directly.
 //  - PilotResetDriven: sliders ease back to zero, still driving the sphere.
 //  - MotorDriven:      Pilot stands down; Motor(s) drive the sphere instead.
-[ExecuteAlways]
 public class Pilot : MonoBehaviour
 {
     public enum DriveMode { PilotDriven, PilotResetDriven, MotorDriven }
@@ -45,8 +44,7 @@ public class Pilot : MonoBehaviour
 
     void Update()
     {
-        if (driveMode == DriveMode.PilotDriven) UpdateStick();
-
+        UpdateStick();
         DriveSpherePivot();
     }
 
@@ -55,9 +53,10 @@ public class Pilot : MonoBehaviour
         return Mathf.Lerp(initial, final, Time.deltaTime * returnToZeroSpeed);
     }
 
-    // Drives slider1/slider2 from StickKnob's position: dragging (started by
-    // clicking the knob itself) moves it in the X/Z plane through stickTip;
-    // letting go eases it back to stickTip, which zeroes both sliders.
+    // Grabbing StickKnob hands control to the pilot; releasing it hands
+    // control back to the motor(s) for force-feedback centering. Runs every
+    // frame regardless of the current driveMode so a click can grab it back
+    // even while the motor currently owns the sphere.
     void UpdateStick()
     {
         if (!stickKnob || !stickTip || !inputCamera || Mouse.current == null) return;
@@ -66,6 +65,8 @@ public class Pilot : MonoBehaviour
             draggingStick = true;
         else if (Mouse.current.leftButton.wasReleasedThisFrame)
             draggingStick = false;
+
+        driveMode = draggingStick ? DriveMode.PilotDriven : DriveMode.MotorDriven;
 
         if (draggingStick)
             DragStickKnob();
