@@ -1,10 +1,10 @@
 using UnityEngine;
 
-// Drives a single motor shaft and the shared sphere pivot. Which one leads
-// depends on useMotor:
-//  - true:  the sphere pivot follows the motor shaft.
+// Drives a single motor shaft. Which one leads depends on useMotor:
+//  - true:  the shaft eases its own angle back to zero; MotorController
+//           recomposes the shared sphere pivot from all motors' angles.
 //  - false: the sphere pivot is driven elsewhere (e.g. by Pilot), and the
-//           shaft instead follows the sphere pivot (passive/back-driven).
+//           shaft follows the sphere pivot (passive/back-driven).
 [ExecuteAlways]
 public class Motor : MonoBehaviour
 {
@@ -16,24 +16,24 @@ public class Motor : MonoBehaviour
     [Header("Sphere Drive")]
     public Vector3 dir = Vector3.right; // sphere-local axis this motor rotates
 
-    bool UseMotor => !motorController || motorController.useMotor;
+    [Header("Settings")]
+    public float maxAngle = 45f; // degrees corresponding to a normalized value of 1
+    public float returnToZeroSpeed = 1.5f;
+    public float easeOutPower = 3f;
+
+    [Header("Debug")]
+    [Range(-1f, 1f)] public float normalizedAngle;
+
+    bool UseMotor => !motorController || motorController.UseMotor;
+
+    // Shaft's current angle in degrees, for MotorController to read when
+    // recomposing the sphere pivot.
+    public float CurrentAngle => axisMotor ? ShaftAngle() : 0f;
 
     void Update()
     {
-        if (UseMotor) RotateSpherePivot();
+        if (UseMotor) AntiRotateMotorShaft();
         else RotateMotorShaft();
-    }
-
-    // Sphere follows the motor shaft: reads the shaft's current Z angle and
-    // applies it to the sphere around this motor's own dir axis.
-    public void RotateSpherePivot()
-    {
-        if (!spherePivot || !axisMotor) return;
-
-        float shaftAngle = axisMotor.localEulerAngles.z;
-        if (shaftAngle > 180f) shaftAngle -= 360f;
-
-        spherePivot.localRotation = Quaternion.AngleAxis(shaftAngle, dir);
     }
 
     // Motor shaft follows the sphere: extracts the sphere's twist around dir
@@ -42,23 +42,36 @@ public class Motor : MonoBehaviour
     {
         if (!axisMotor || !spherePivot) return;
 
-        float twistAngle = GetTwistAngle(spherePivot.localRotation, dir);
+        float twistAngle = GimbleStates.GetTwistAngle(spherePivot.localRotation, dir);
         axisMotor.localRotation = Quaternion.Euler(0f, 0f, twistAngle);
     }
 
-    static float GetTwistAngle(Quaternion rotation, Vector3 axis)
+    // Eases the shaft's rotation back to zero: reads its current angle as a
+    // -1..1 value (relative to maxAngle, shown live in the Debug slider) and
+    // Lerps that toward 0 with an eased-out step, then snaps the last sliver
+    // to exactly 0 so it settles cleanly like a physical device instead of
+    // crawling toward it forever.
+    public void AntiRotateMotorShaft()
     {
-        axis.Normalize();
+        if (!axisMotor) return;
 
-        Vector3 imaginary = new(rotation.x, rotation.y, rotation.z);
-        Vector3 projection = Vector3.Project(imaginary, axis);
-        Quaternion twist = new(projection.x, projection.y, projection.z, rotation.w);
-        twist = twist.normalized;
+        float currentAngle = ShaftAngle();
 
-        twist.ToAngleAxis(out float angle, out Vector3 twistAxis);
-        if (Vector3.Dot(twistAxis, axis) < 0f) angle = -angle;
-        if (angle > 180f) angle -= 360f;
+        normalizedAngle = currentAngle / maxAngle;
 
-        return angle;
+        float linearStep = Mathf.Clamp01(Time.deltaTime * returnToZeroSpeed);
+        float easedStep = 1f - Mathf.Pow(1f - linearStep, easeOutPower);
+        normalizedAngle = Mathf.Lerp(normalizedAngle, 0f, easedStep);
+
+        if (Mathf.Abs(normalizedAngle) < 0.001f) normalizedAngle = 0f;
+
+        axisMotor.localRotation = Quaternion.Euler(0f, 0f, normalizedAngle * maxAngle);
+    }
+
+    float ShaftAngle()
+    {
+        float shaftAngle = axisMotor.localEulerAngles.z;
+        if (shaftAngle > 180f) shaftAngle -= 360f;
+        return shaftAngle;
     }
 }
