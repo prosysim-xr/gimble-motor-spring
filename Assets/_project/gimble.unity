@@ -131,6 +131,7 @@ GameObject:
   - component: {fileID: 36579665}
   - component: {fileID: 36579664}
   - component: {fileID: 36579663}
+  - component: {fileID: 36579667}
   m_Layer: 0
   m_Name: stickbase
   m_TagString: Untagged
@@ -232,6 +233,33 @@ Transform:
   - {fileID: 1424446763}
   m_Father: {fileID: 1287155109}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!54 &36579667
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 36579662}
+  serializedVersion: 5
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 0
+  m_IsKinematic: 0
+  m_Interpolate: 0
+  m_Constraints: 14
+  m_CollisionDetection: 0
 --- !u!1001 &146629776
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -247,6 +275,10 @@ PrefabInstance:
     - target: {fileID: 1391842067245034193, guid: bb329e3c85917c742b8b6750baa6eae5, type: 3}
       propertyPath: m_IsActive
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4159330543683091815, guid: bb329e3c85917c742b8b6750baa6eae5, type: 3}
+      propertyPath: m_Enabled
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5357554419397774838, guid: bb329e3c85917c742b8b6750baa6eae5, type: 3}
       propertyPath: m_LocalPosition.x
@@ -288,7 +320,8 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 4159330543683091815, guid: bb329e3c85917c742b8b6750baa6eae5, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
@@ -323,12 +356,12 @@ MonoBehaviour:
   motorController: {fileID: 1287155112}
   dir: {x: 0, y: 0, z: 1}
   maxAngle: 45
-  naturalFrequency: 0.77
-  dampingRatio: 0.211
-  percentOvershoot: 50.75583
-  peakTime: 4.173963
-  settlingTime: 24.61993
-  oscillationCount: 2.949227
+  naturalFrequency: 8.99
+  dampingRatio: 0.993
+  percentOvershoot: 3.3850592e-10
+  peakTime: 2.9586027
+  settlingTime: 0.44807538
+  oscillationCount: 0.075724155
   normalizedAngle: 0
 --- !u!1 &354144855
 GameObject:
@@ -341,7 +374,6 @@ GameObject:
   - component: {fileID: 354144859}
   - component: {fileID: 354144858}
   - component: {fileID: 354144857}
-  - component: {fileID: 354144856}
   m_Layer: 0
   m_Name: Cube
   m_TagString: Untagged
@@ -349,27 +381,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!65 &354144856
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 354144855}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!23 &354144857
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -453,7 +464,6 @@ GameObject:
   - component: {fileID: 520134200}
   - component: {fileID: 520134199}
   - component: {fileID: 520134198}
-  - component: {fileID: 520134197}
   m_Layer: 0
   m_Name: Cube (1)
   m_TagString: Untagged
@@ -461,27 +471,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!65 &520134197
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 520134196}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!23 &520134198
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -723,7 +712,6 @@ GameObject:
   - component: {fileID: 1031870490}
   - component: {fileID: 1031870489}
   - component: {fileID: 1031870488}
-  - component: {fileID: 1031870487}
   m_Layer: 0
   m_Name: Full
   m_TagString: Untagged
@@ -731,27 +719,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!65 &1031870487
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1031870486}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!23 &1031870488
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -835,7 +802,6 @@ GameObject:
   - component: {fileID: 1155258919}
   - component: {fileID: 1155258922}
   - component: {fileID: 1155258921}
-  - component: {fileID: 1155258920}
   m_Layer: 0
   m_Name: Cube (3)
   m_TagString: Untagged
@@ -858,27 +824,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1287155109}
   m_LocalEulerAnglesHint: {x: 0, y: 90, z: 0}
---- !u!65 &1155258920
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1155258918}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!23 &1155258921
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -1012,7 +957,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 07bfa3538dd25bf4b99ddedb140fc750, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MotorController
-  spherePivot: {fileID: 36579666}
+  spherePivotBody: {fileID: 36579667}
   stickKnob: {fileID: 2082313703}
   stickTip: {fileID: 559982058}
   slider1: 0
@@ -1037,9 +982,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   pilot: {fileID: 1287155111}
   gimbleStates: {fileID: 1287155113}
-  spherePivot: {fileID: 36579666}
+  spherePivotBody: {fileID: 36579667}
   motorTheta: {fileID: 2089863530}
   motorPhi: {fileID: 146629779}
+  naturalFrequency: 20
+  dampingRatio: 1
 --- !u!114 &1287155113
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1066,7 +1013,6 @@ GameObject:
   - component: {fileID: 1424446763}
   - component: {fileID: 1424446762}
   - component: {fileID: 1424446761}
-  - component: {fileID: 1424446760}
   m_Layer: 0
   m_Name: Cylinder
   m_TagString: Untagged
@@ -1074,29 +1020,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!136 &1424446760
-CapsuleCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1424446759}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 2
-  m_Radius: 0.5000001
-  m_Height: 2
-  m_Direction: 1
-  m_Center: {x: 0.000000059604645, y: 0, z: -0.00000008940697}
 --- !u!23 &1424446761
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -1244,7 +1167,6 @@ GameObject:
   - component: {fileID: 1736128035}
   - component: {fileID: 1736128038}
   - component: {fileID: 1736128037}
-  - component: {fileID: 1736128036}
   m_Layer: 0
   m_Name: Cube (2)
   m_TagString: Untagged
@@ -1267,27 +1189,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1287155109}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!65 &1736128036
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1736128034}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!23 &1736128037
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -1431,8 +1332,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1787553533}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.33763912, y: 0.64804155, z: -0.39113477, w: 0.5595138}
-  m_LocalPosition: {x: -0.9287443, y: 1.7688482, z: 3.1784153}
+  m_LocalRotation: {x: 0.3929421, y: 0.3470604, z: -0.16320731, w: 0.83576846}
+  m_LocalPosition: {x: -0.38533294, y: 1.1931703, z: 2.422024}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1610,6 +1511,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 4159330543683091815, guid: bb329e3c85917c742b8b6750baa6eae5, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5357554419397774838, guid: bb329e3c85917c742b8b6750baa6eae5, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.002
@@ -1654,7 +1559,8 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 4159330543683091815, guid: bb329e3c85917c742b8b6750baa6eae5, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
@@ -1689,12 +1595,12 @@ MonoBehaviour:
   motorController: {fileID: 1287155112}
   dir: {x: 1, y: 0, z: 0}
   maxAngle: 45
-  naturalFrequency: 11
-  dampingRatio: 0.36
-  percentOvershoot: 29.752645
-  peakTime: 0.30612427
-  settlingTime: 1.010101
-  oscillationCount: 1.6498218
+  naturalFrequency: 8.99
+  dampingRatio: 0.993
+  percentOvershoot: 3.3850592e-10
+  peakTime: 2.9586027
+  settlingTime: 0.44807538
+  oscillationCount: 0.075724155
   normalizedAngle: 0
 --- !u!1660057539 &9223372036854775807
 SceneRoots:

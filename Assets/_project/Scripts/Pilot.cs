@@ -10,7 +10,7 @@ public class Pilot : MonoBehaviour
     public enum DriveMode { PilotDriven, MotorDriven }
 
     [Header("References")]
-    public Transform spherePivot;
+    public Rigidbody spherePivotBody;
     public Transform stickKnob;
     public Transform stickTip;
 
@@ -35,6 +35,10 @@ public class Pilot : MonoBehaviour
     void Update()
     {
         UpdateStick();
+    }
+
+    void FixedUpdate()
+    {
         DriveSpherePivot();
     }
 
@@ -82,11 +86,23 @@ public class Pilot : MonoBehaviour
         stickKnob.position = stickTip.position + Vector3.ClampMagnitude(offset, stickReach);
     }
 
+    // Directly sets the sphere's rotation (kinematic) rather than driving it
+    // through torque — the pilot's grip on the stick should track 1:1 with
+    // input, not lag behind a spring. spherePivotBody is switched to
+    // kinematic while the pilot owns it so this doesn't fight the Rigidbody's
+    // physics; MotorController drives it dynamically (via torque) once it's
+    // handed back.
     public void RotateSpherePivot(float x, float y)
     {
+        if (!spherePivotBody) return;
+
         Quaternion contribution1 = Quaternion.AngleAxis(x * maxAngle, dir1);
         Quaternion contribution2 = Quaternion.AngleAxis(y * maxAngle, dir2);
-        spherePivot.localRotation = contribution1 * contribution2;
+        Quaternion targetLocalRotation = contribution1 * contribution2;
+
+        Transform t = spherePivotBody.transform;
+        Quaternion targetWorldRotation = t.parent ? t.parent.rotation * targetLocalRotation : targetLocalRotation;
+        spherePivotBody.MoveRotation(targetWorldRotation);
     }
 
     public void DriveSpherePivot()
@@ -94,10 +110,12 @@ public class Pilot : MonoBehaviour
         switch (driveMode)
         {
             case DriveMode.PilotDriven:
+                if (spherePivotBody) spherePivotBody.isKinematic = true;
                 RotateSpherePivot(slider1, slider2);
                 break;
 
             case DriveMode.MotorDriven:
+                if (spherePivotBody) spherePivotBody.isKinematic = false;
                 break; // Motor(s) own the sphere pivot now.
         }
     }
