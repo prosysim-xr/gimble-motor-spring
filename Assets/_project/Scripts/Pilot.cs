@@ -2,12 +2,12 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 
 // Owns the sliders and drives the shared sphere pivot according to DriveMode:
-//  - PilotDriven:      sliders drive the sphere directly.
-//  - PilotResetDriven: sliders ease back to zero, still driving the sphere.
-//  - MotorDriven:      Pilot stands down; Motor(s) drive the sphere instead.
+//  - PilotDriven: sliders (driven by StickKnob) drive the sphere directly.
+//  - MotorDriven: Pilot stands down; Motor(s) drive the sphere instead,
+//                 including the spring-back feel (see Motor.cs).
 public class Pilot : MonoBehaviour
 {
-    public enum DriveMode { PilotDriven, PilotResetDriven, MotorDriven }
+    public enum DriveMode { PilotDriven, MotorDriven }
 
     [Header("References")]
     public Transform spherePivot;
@@ -29,28 +29,13 @@ public class Pilot : MonoBehaviour
 
     [Header("Pilot")]
     public DriveMode driveMode = DriveMode.PilotDriven;
-    public float returnToZeroSpeed = 5f;
-
-    float currentSlider1;
-    float currentSlider2;
 
     bool draggingStick;
-
-    void Start()
-    {
-        currentSlider1 = slider1;
-        currentSlider2 = slider2;
-    }
 
     void Update()
     {
         UpdateStick();
         DriveSpherePivot();
-    }
-
-    float UpdateCurrentSlider(float initial, float final)
-    {
-        return Mathf.Lerp(initial, final, Time.deltaTime * returnToZeroSpeed);
     }
 
     // Grabbing StickKnob hands control to the pilot; releasing it hands
@@ -71,7 +56,7 @@ public class Pilot : MonoBehaviour
         if (draggingStick)
             DragStickKnob();
         else
-            stickKnob.position = Vector3.Lerp(stickKnob.position, stickTip.position, Time.deltaTime * returnToZeroSpeed);
+            stickKnob.position = stickTip.position; // Motor.cs's spring owns the return feel now
 
         Vector3 deflection = stickKnob.position - stickTip.position;
         slider2 = -Mathf.Clamp(deflection.x / stickReach, -1f, 1f);
@@ -109,15 +94,7 @@ public class Pilot : MonoBehaviour
         switch (driveMode)
         {
             case DriveMode.PilotDriven:
-                currentSlider1 = slider1;
-                currentSlider2 = slider2;
-                RotateSpherePivot(currentSlider1, currentSlider2);
-                break;
-
-            case DriveMode.PilotResetDriven:
-                currentSlider1 = UpdateCurrentSlider(currentSlider1, 0f);
-                currentSlider2 = UpdateCurrentSlider(currentSlider2, 0f);
-                RotateSpherePivot(currentSlider1, currentSlider2);
+                RotateSpherePivot(slider1, slider2);
                 break;
 
             case DriveMode.MotorDriven:

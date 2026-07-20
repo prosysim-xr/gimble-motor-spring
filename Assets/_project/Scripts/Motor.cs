@@ -18,12 +18,21 @@ public class Motor : MonoBehaviour
 
     [Header("Settings")]
     public float maxAngle = 45f; // degrees corresponding to a normalized value of 1
-    public float springStiffness = 120f; // pull-to-zero strength; higher = faster, more oscillation for the same damping
-    public float springDamping = 8f;     // resistance to oscillation; below ~2*sqrt(springStiffness) it will overshoot and ring
+
+    [Header("Spring Tuning (2nd-order system)")]
+    [Min(0.01f)] public float naturalFrequency = 11f; // ωn, rad/s — response speed if undamped
+    [Range(0f, 2f)] public float dampingRatio = 0.36f; // ζ — 0=undamped/never settles, <1=overshoots & rings, 1=critical (fastest no-overshoot), >1=overdamped (slower, no overshoot). Floored at 0 by Range: negative ζ adds energy instead of removing it and diverges.
+
+    [Header("Spring Response (read-only, derived from ωn/ζ)")]
+    public float percentOvershoot; // % past 0 on the first swing-back
+    public float peakTime;         // seconds to that first overshoot peak
+    public float settlingTime;     // seconds to settle within ~2% of 0
+    public float oscillationCount; // approx ring-back cycles within settlingTime
 
     [Header("Debug")]
     [Range(-1f, 1f)] public float normalizedAngle;
     float springVelocity; // normalized units/sec
+    bool wasUsingMotor;
 
     bool UseMotor => !motorController || motorController.UseMotor;
 
@@ -33,8 +42,24 @@ public class Motor : MonoBehaviour
 
     void Update()
     {
-        if (UseMotor) AntiRotateMotorShaft();
+        bool useMotor = UseMotor;
+
+        // The overshoot/settling formulas below assume release-from-rest
+        // (v0=0). Without this, regaining control after the shaft was
+        // passively following the pilot resumes with whatever springVelocity
+        // was last left at, so the actual motion drifts from the predicted
+        // numbers.
+        if (useMotor && !wasUsingMotor) springVelocity = 0f;
+
+        if (useMotor) AntiRotateMotorShaft();
         else RotateMotorShaft();
+
+        // Recomputed every frame (not just while the motor is driving) so
+        // the read-only fields reflect ωn/ζ as soon as you edit them, even
+        // while the pilot currently has the stick.
+        UpdateSpringResponse(naturalFrequency, dampingRatio);
+
+        wasUsingMotor = useMotor;
     }
 
     // Motor shaft follows the sphere: extracts the sphere's twist around dir
@@ -59,7 +84,12 @@ public class Motor : MonoBehaviour
 
         normalizedAngle = ShaftAngle() / maxAngle;
 
-        float acceleration = -springStiffness * normalizedAngle - springDamping * springVelocity;
+        float wn = naturalFrequency; // already floored to 0.01 by [Min] on the field
+        float zeta = dampingRatio;   // already floored to 0 by [Range] on the field
+        float stiffness = wn * wn;
+        float damping = 2f * zeta * wn;
+
+        float acceleration = -stiffness * normalizedAngle - damping * springVelocity;
         springVelocity += acceleration * Time.deltaTime;
         normalizedAngle += springVelocity * Time.deltaTime;
 
@@ -70,6 +100,30 @@ public class Motor : MonoBehaviour
         }
 
         axisMotor.localRotation = Quaternion.Euler(0f, 0f, normalizedAngle * maxAngle);
+    }
+
+    // Standard 2nd-order step-response formulas (the same ωn/ζ math used to
+    // place PID dominant poles), so the read-only fields above translate the
+    // spring's feel into physical terms instead of raw stiffness/damping.
+    void UpdateSpringResponse(float wn, float zeta)
+    {
+        if (zeta < 1f) // underdamped: overshoots and rings
+        {
+            float wd = wn * Mathf.Sqrt(1f - zeta * zeta); // damped natural frequency
+            percentOvershoot = Mathf.Exp(-zeta * Mathf.PI / Mathf.Sqrt(1f - zeta * zeta)) * 100f;
+            peakTime = Mathf.PI / wd;
+            settlingTime = zeta > 0.0001f ? 4f / (zeta * wn) : Mathf.Infinity; // 2% criterion
+            float period = 2f * Mathf.PI / wd;
+            oscillationCount = zeta > 0.0001f ? settlingTime / period : Mathf.Infinity;
+        }
+        else // critically/overdamped: monotonic, no overshoot
+        {
+            float slowestPole = zeta * wn - wn * Mathf.Sqrt(zeta * zeta - 1f);
+            percentOvershoot = 0f;
+            peakTime = 0f;
+            oscillationCount = 0f;
+            settlingTime = slowestPole > 0.0001f ? 4f / slowestPole : 0f;
+        }
     }
 
     float ShaftAngle()

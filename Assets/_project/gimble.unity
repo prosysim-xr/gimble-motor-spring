@@ -323,8 +323,12 @@ MonoBehaviour:
   motorController: {fileID: 1287155112}
   dir: {x: 0, y: 0, z: 1}
   maxAngle: 45
-  returnToZeroSpeed: 1.5
-  easeOutPower: 3
+  naturalFrequency: 0.77
+  dampingRatio: 0.211
+  percentOvershoot: 50.75583
+  peakTime: 4.173963
+  settlingTime: 24.61993
+  oscillationCount: 2.949227
   normalizedAngle: 0
 --- !u!1 &354144855
 GameObject:
@@ -1019,7 +1023,6 @@ MonoBehaviour:
   dir2: {x: 0, y: 0, z: 1}
   maxAngle: 45
   driveMode: 0
-  returnToZeroSpeed: 5
 --- !u!114 &1287155112
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1161,7 +1164,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 1.6, z: 0}
-  m_LocalScale: {x: 0.3, y: 1, z: 0.3}
+  m_LocalScale: {x: 0.3, y: 1.24, z: 0.3}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 36579666}
@@ -1686,8 +1689,12 @@ MonoBehaviour:
   motorController: {fileID: 1287155112}
   dir: {x: 1, y: 0, z: 0}
   maxAngle: 45
-  returnToZeroSpeed: 1.5
-  easeOutPower: 3
+  naturalFrequency: 11
+  dampingRatio: 0.36
+  percentOvershoot: 29.752645
+  peakTime: 0.30612427
+  settlingTime: 1.010101
+  oscillationCount: 1.6498218
   normalizedAngle: 0
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
