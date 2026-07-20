@@ -18,11 +18,12 @@ public class Motor : MonoBehaviour
 
     [Header("Settings")]
     public float maxAngle = 45f; // degrees corresponding to a normalized value of 1
-    public float returnToZeroSpeed = 1.5f;
-    public float easeOutPower = 3f;
+    public float springStiffness = 120f; // pull-to-zero strength; higher = faster, more oscillation for the same damping
+    public float springDamping = 8f;     // resistance to oscillation; below ~2*sqrt(springStiffness) it will overshoot and ring
 
     [Header("Debug")]
     [Range(-1f, 1f)] public float normalizedAngle;
+    float springVelocity; // normalized units/sec
 
     bool UseMotor => !motorController || motorController.UseMotor;
 
@@ -46,24 +47,27 @@ public class Motor : MonoBehaviour
         axisMotor.localRotation = Quaternion.Euler(0f, 0f, twistAngle);
     }
 
-    // Eases the shaft's rotation back to zero: reads its current angle as a
+    // Springs the shaft's rotation back to zero: reads its current angle as a
     // -1..1 value (relative to maxAngle, shown live in the Debug slider) and
-    // Lerps that toward 0 with an eased-out step, then snaps the last sliver
-    // to exactly 0 so it settles cleanly like a physical device instead of
-    // crawling toward it forever.
+    // integrates a damped spring (semi-implicit Euler) toward 0, so it can
+    // overshoot and ring like a physical return spring instead of just
+    // easing in one direction. Snaps the last sliver to exactly 0 so it
+    // settles cleanly rather than ringing forever.
     public void AntiRotateMotorShaft()
     {
         if (!axisMotor) return;
 
-        float currentAngle = ShaftAngle();
+        normalizedAngle = ShaftAngle() / maxAngle;
 
-        normalizedAngle = currentAngle / maxAngle;
+        float acceleration = -springStiffness * normalizedAngle - springDamping * springVelocity;
+        springVelocity += acceleration * Time.deltaTime;
+        normalizedAngle += springVelocity * Time.deltaTime;
 
-        float linearStep = Mathf.Clamp01(Time.deltaTime * returnToZeroSpeed);
-        float easedStep = 1f - Mathf.Pow(1f - linearStep, easeOutPower);
-        normalizedAngle = Mathf.Lerp(normalizedAngle, 0f, easedStep);
-
-        if (Mathf.Abs(normalizedAngle) < 0.001f) normalizedAngle = 0f;
+        if (Mathf.Abs(normalizedAngle) < 0.001f && Mathf.Abs(springVelocity) < 0.001f)
+        {
+            normalizedAngle = 0f;
+            springVelocity = 0f;
+        }
 
         axisMotor.localRotation = Quaternion.Euler(0f, 0f, normalizedAngle * maxAngle);
     }
